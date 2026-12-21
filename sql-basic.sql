@@ -1,10 +1,10 @@
-// first to start
+-- // first to start
 mysql -u root
 
-// show Databases
+-- // show Databases
 SHOW DATABASES;
 
-//use
+-- //use
 USE company_hr;
 
 -- //Create Department TABLE
@@ -37,16 +37,16 @@ VALUES
 ('Customer Support','Mumbai');
 
 -- Withput coloumn name mention means youa re defined the order already
-INSERT INTO Departments VALUES ('Finance','Pune'), ('Marketing','Bangalore'); //This is wrong show error
+INSERT INTO Departments VALUES ('Finance','Pune'), ('Marketing','Bangalore'); -- This is wrong show error
 
-INSERT INTO Departments VALUES ('Finance','Pune'); //Wrong
+INSERT INTO Departments VALUES ('Finance','Pune'); --Wrong
 
-INSERT INTO Departments VALUES (4,'Finance','Pune'); //Correct
+INSERT INTO Departments VALUES (4,'Finance','Pune'); --Correct
 
 INSERT INTO Departments
 VALUES
     (5, 'IT', 'Surat'),
-    (6, 'HR', 'Mumbai'); //Corect
+    (6, 'HR', 'Mumbai'); --Corect
 
 -- Insert Employee Table Values
 
