@@ -57,3 +57,7 @@ ALTER TABLE Employees ADD COLUMN emp_BOB DATE NOT NULL FIRST; -- Wrong because n
 ALTER TABLE Employees ADD COLUMN emp_BOB DATE FIRST; -- will work this 
 
 ALTER TABLE Employees ADD COLUMN emp_reg_id INT AFTER emp_id; --  you can add anywhere
+
+ALTER TABLE Employees DROP COLUMN emp_BOB;
+
+ALTER TABLE Employees DROP COLUMN emp_BOB;

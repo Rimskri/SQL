@@ -24,6 +24,7 @@ SET emp_age = CASE
     ELSE emp_age
 END;
 
+-- Multiple condition simultaneously
 UPDATE Employees
 SET emp_salary = CASE
     WHEN emp_experience >= 5 THEN emp_salary * 1.20
@@ -33,6 +34,7 @@ SET emp_salary = CASE
 END
 WHERE emp_status = 'Active';
 
+-- Another example of simultaneously
 UPDATE Employees SET emp_salary = CASE
 WHEN (emp_experience >=5 AND emp_age>=30) THEN emp_salary * 1.25
 WHEN emp_experience >= 3 THEN emp_salary * 1.15
@@ -40,3 +42,4 @@ WHEN emp_experience >= 1 THEN emp_salary * 1.05
 ELSE emp_salary
 END 
 WHERE emp_status = "Active";
+
