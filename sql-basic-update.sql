@@ -43,3 +43,49 @@ ELSE emp_salary
 END 
 WHERE emp_status = "Active";
 
+UPDATE Employees
+SET
+    emp_salary = CASE
+        WHEN emp_id = 1 THEN 50000
+        ELSE emp_salary
+    END,
+
+    emp_age = CASE
+        WHEN emp_id = 1 THEN 25
+        WHEN emp_id = 3 THEN 32
+        ELSE emp_age
+    END,
+
+    emp_name = CASE
+        WHEN emp_id = 2 THEN 'Rahul'
+        ELSE emp_name
+    END,
+
+    emp_experience = CASE
+        WHEN emp_id = 2 THEN 5
+        ELSE emp_experience
+    END,
+
+    emp_status = CASE
+        WHEN emp_id = 3 THEN 'Inactive'
+        ELSE emp_status
+    END
+
+WHERE emp_id IN (1, 2, 3);
+
+
+UPDATE Employees
+SET emp_salary = 50000, emp_age = 25
+WHERE emp_id = 1;
+
+UPDATE Employees
+SET emp_name = 'Rahul', emp_experience = 5
+WHERE emp_id = 2;
+
+UPDATE Employees
+SET emp_age = 32, emp_status = 'Inactive'
+WHERE emp_id = 3;
+
+UPDATE Employees
+SET dept_id = 3
+WHERE dept_id = 1;
