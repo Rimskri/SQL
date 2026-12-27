@@ -221,6 +221,16 @@ GROUP BY category;
 -- Sort by total monthly salary in descending order.
 
 SELECT
+CASE
+WHEN emp_salary IS NULL THEN 'Unknown'
+WHEN emp_salary <40000 THEN 'Low Salary'
+WHEN emp_salary >=40000 AND emp_salary<80000 THEN 'Medium Salary'
+WHEN emp_salary >=80000 THEN 'High Salary'
+END
+AS 'Salary Category', COUNT(*) AS `Total Employee`, SUM(emp_salary) AS `Monthly Salary`,
+ROUND(SUM(emp_salary),2) AS `Average Salary` FROM Employee GROUP BY 'Salary Category' ORDER BY 'Salary Category' DESC;
+
+SELECT
     CASE
         WHEN emp_salary IS NULL THEN 'Unknown'
         WHEN emp_salary < 40000 THEN 'Low Salary'
