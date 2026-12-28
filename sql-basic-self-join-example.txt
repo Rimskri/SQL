@@ -1,0 +1,66 @@
+Okay, step by step samjho.
+
+```sql
+FROM Employee e1
+INNER JOIN Employee e2
+ON e1.emp_salary > e2.emp_salary
+WHERE e2.emp_name = 'Rahul';
+```
+
+### **Step 1: Employee table ko do aliases diye**
+
+**e1:**
+
+| Name  | Salary    |
+| ----- | --------- |
+| Rahul | 63525     |
+| Priya | 40000     |
+| Amit  | 104362.50 |
+| Sneha | 45000     |
+| Arjun | 104362.50 |
+
+**e2:**
+
+| Name  | Salary    |
+| ----- | --------- |
+| Rahul | 63525     |
+| Priya | 40000     |
+| Amit  | 104362.50 |
+| Sneha | 45000     |
+| Arjun | 104362.50 |
+
+### **Step 2: Rahul ki row select ki**
+
+```sql
+WHERE e2.emp_name = 'Rahul'
+```
+
+Is condition ki wajah se final result mein `e2` ki sirf Rahul wali row use hogi.
+
+| e2.emp_name | e2.emp_salary |
+| ----------- | ------------- |
+| Rahul       | 63525         |
+
+Ab `e2.emp_salary` ki value **63525** hai.
+
+### **Step 3: Comparison**
+
+```sql
+ON e1.emp_salary > e2.emp_salary
+```
+
+Ab `e1` ke har employee ki salary Rahul ki salary ke saath compare hogi.
+
+| e1.emp_name | Comparison        | Result |
+| ----------- | ----------------- | ------ |
+| Rahul       | 63525 > 63525     | False  |
+| Priya       | 40000 > 63525     | False  |
+| Amit        | 104362.50 > 63525 | True   |
+| Sneha       | 45000 > 63525     | False  |
+| Arjun       | 104362.50 > 63525 | True   |
+
+Isliye output mein Amit aur Arjun aayenge.
+
+`e2`**&#x20;se Rahul ki salary mili aur&#x20;**`e1`**&#x20;se baaki employees ki salaries mili.**
+
+Ye samjhane ke liye conceptual steps hain; SQL internally query ko optimize karke alag order mein bhi execute kar sakta hai.
