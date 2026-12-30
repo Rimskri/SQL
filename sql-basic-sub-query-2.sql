@@ -801,3 +801,5 @@ GROUP BY d.dept_id, d.dept_name, d.dept_location
 HAVING COUNT(CASE WHEN e.emp_status = 'Active' THEN 1 END) >= 1
 AND COUNT(CASE WHEN e.emp_status = 'Inactive' THEN 1 END) = 0
 ORDER BY d.dept_name ASC;
+
+
