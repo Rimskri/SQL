@@ -133,3 +133,6 @@ WITH RECURSIVE DateGenerate AS (
 
 SELECT * FROM DateGenerate
 ORDER BY report_date;
+
+-- HR wants to display the number of employees who joined each day, starting from the earliest employee joining date until today.
+
