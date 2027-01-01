@@ -54,12 +54,3 @@ SELECT * FROM Employee
 WHERE emp_status = 'Active'
 AND emp_salary > 80000;
 
-CREATE INDEX idx_emp_name
-ON Employee(emp_name);
-
-CREATE INDEX index_name
-ON table_name(column_name);
-
-SHOW INDEX FROM Employee;
-
-DROP INDEX idx_emp_name ON Employee;
